@@ -1,4 +1,4 @@
-# DisplayCustom GGUI 0.0.1 控件与 API 参考
+# DisplayCustom GGUI 0.0.2 控件与 API 参考
 
 [安装及 Java 插件示例](README.md) · [包含全部控件的 desktop.yml](src/main/resources/panels/desktop.yml)
 
@@ -73,7 +73,7 @@
 
 ## Java API
 
-依赖坐标为 `io.github.displaycustom:display-custom-ggui:0.0.1`，使用 Maven `provided` 或 Gradle `compileOnly`。外部插件的 `plugin.yml` 声明 `depend: [DisplayCustomGGUI]`。所有服务与注册句柄方法从 Paper 主线程调用。API 包是 `io.github.displaycustom.ggui.api`。
+依赖坐标为 `io.github.displaycustom:display-custom-ggui:0.0.2`，使用 Maven `provided` 或 Gradle `compileOnly`。外部插件的 `plugin.yml` 声明 `depend: [DisplayCustomGGUI]`。所有服务与注册句柄方法从 Paper 主线程调用。API 包是 `io.github.displaycustom.ggui.api`。
 
 ```java
 GguiService ggui = getServer().getServicesManager().load(GguiService.class);
@@ -84,6 +84,7 @@ GguiService ggui = getServer().getServicesManager().load(GguiService.class);
 | 方法 | 用法与返回值 |
 | --- | --- |
 | `open(Player, String panelId)` | 打开窗体并设为焦点。遵守定义的打开权限，玩家状态或空间不适合时返回 `false`。重复打开时，只替换同一 ID 的实例 |
+| `openAt(Player, String panelId, Location anchor)` | 按指定的世界坐标、yaw 和 pitch 打开窗体。锚点须位于玩家当前世界的已加载区块内，并在玩家眼睛六格范围内。遵守窗体权限，玩家仍可拖动窗体 |
 | `close(Player)` | 关闭焦点窗体。没有焦点窗体时返回 `false` |
 | `close(Player, String panelId)` | 只关闭指定窗体，未打开时返回 `false` |
 | `closeAll(Player)` | 关闭该玩家的全部窗体，返回关闭数量 |

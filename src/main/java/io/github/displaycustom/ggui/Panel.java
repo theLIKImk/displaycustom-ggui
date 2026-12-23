@@ -39,6 +39,7 @@ import org.joml.Vector3f;
 
 final class Panel {
     static final double REACH = 4;
+    private static final double ANCHORED_REACH = 6;
     private static final double TEXT_DEPTH = .058;
     private static final double THICKNESS = .012;
     private static final Display.Brightness BRIGHT = new Display.Brightness(15, 15);
@@ -88,23 +89,32 @@ final class Panel {
     private Dropdown dropdown;
     private long dialogToken;
     private boolean closed;
+    private final double reach;
     boolean announced;
     private long lastLeftTick = Long.MIN_VALUE / 2;
 
     static Panel open(GguiPlugin plugin, Player player, Form form, Iterable<Panel> existing) {
         Location center = PanelPlacement.find(player.getEyeLocation(), form, existing);
-        return center == null ? null : new Panel(plugin, player, form, center);
+        return center == null ? null : new Panel(plugin, player, form, center, REACH);
+    }
+
+    static Panel openAt(GguiPlugin plugin, Player player, Form form, Location anchor) {
+        anchor.checkFinite();
+        if (anchor.getWorld() != player.getWorld() || !anchor.isChunkLoaded()
+                || player.getEyeLocation().distanceSquared(anchor) > ANCHORED_REACH * ANCHORED_REACH) return null;
+        return new Panel(plugin, player, form, anchor.clone(), ANCHORED_REACH);
     }
 
     PanelPlacement.ScreenBox screenBox(Location eye) {
         return PanelPlacement.project(eye, center, form.width() + .25, form.height());
     }
 
-    private Panel(GguiPlugin plugin, Player player, Form form, Location center) {
+    private Panel(GguiPlugin plugin, Player player, Form form, Location center, double reach) {
         this.plugin = plugin;
         this.player = player;
         this.form = form;
         this.center = center;
+        this.reach = reach;
         double titleY = (form.height() - Form.HEADER) / 2;
         body = new Box(0, 0, form.width(), form.height());
         titleBox = new Box(-.105, titleY, form.width() - .25, .16);
@@ -162,6 +172,7 @@ final class Panel {
             background = switch (control.type()) {
                 case LABEL, GROUP_BOX, ITEM_GRID, TABS -> null;
                 case STATUS_BAR -> tile(box, Surface.TITLE, .014);
+                case CUSTOM -> tile(box, centeredIcon() ? Surface.TITLE : Surface.CONTROL, .014);
                 default -> tile(box, Surface.CONTROL, .014);
             };
             if (background != null && interactive()) background.setBrightness(DIM);
@@ -208,6 +219,9 @@ final class Panel {
                     label(new Box(box.x() - (box.width() - edge) / 2, box.y(), edge, box.height())).text(Component.text("−"));
                     label(new Box(box.x() + (box.width() - edge) / 2, box.y(), edge, box.height())).text(Component.text("+"));
                     text = label(new Box(box.x(), box.y(), box.width() - edge * 2, box.height()));
+                } else if (centeredIcon()) {
+                    text = label(new Box(box.x() + box.width() * .24, box.y() - box.height() * .29,
+                        box.width() * .42, box.height() * .29));
                 } else {
                     text = label(box);
                 }
@@ -216,7 +230,8 @@ final class Panel {
                 customIcon = display(ItemDisplay.class, entity -> {
                     double size = customIconSize();
                     entity.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
-                    entity.setTransformation(transform(box.x() - box.width() / 2 + size * .75, box.y(),
+                    double x = centeredIcon() ? box.x() : box.x() - box.width() / 2 + size * .75;
+                    entity.setTransformation(transform(x, box.y(),
                         .05, size, size, .02));
                 });
             } else {
@@ -421,7 +436,12 @@ final class Panel {
         }
 
         private double customIconSize() {
+            if (centeredIcon()) return Math.min(box.width(), box.height()) * .72;
             return Math.min(box.width() * .24, box.height() * .75);
+        }
+
+        private boolean centeredIcon() {
+            return control.type() == Type.CUSTOM && "center".equals(control.data().get("icon-position"));
         }
 
         private CustomControlType.Context context() {
@@ -446,7 +466,7 @@ final class Panel {
             if (closed || components.get(control.id()) != this) return;
             var icon = appearance.icon();
             boolean present = icon != null && !icon.isEmpty();
-            if (present != customHasIcon) {
+            if (present != customHasIcon && !centeredIcon()) {
                 double inset = present ? customIconSize() * 1.5 : 0;
                 positionLabel(text, new Box(box.x() + inset / 2, box.y(), box.width() - inset, box.height()), TEXT_DEPTH);
                 customHasIcon = present;
@@ -749,7 +769,7 @@ final class Panel {
         if (incidence >= -.001) return null;
         Vector toCenter = center.toVector().subtract(eye.toVector());
         double distance = toCenter.dot(axes.front) / incidence;
-        if (distance <= .12 || distance > REACH) return null;
+        if (distance <= .12 || distance > reach) return null;
         Vector hit = direction.clone().multiply(distance).subtract(toCenter);
         double x = hit.dot(axes.right);
         double y = hit.dot(axes.up);
@@ -1169,7 +1189,7 @@ final class Panel {
 
     boolean tick(long tick) {
         if (!player.isOnline() || player.isDead() || player.getGameMode() == GameMode.SPECTATOR
-            || !center.getWorld().equals(player.getWorld()) || player.getEyeLocation().distanceSquared(center) > REACH * REACH
+            || !center.getWorld().equals(player.getWorld()) || player.getEyeLocation().distanceSquared(center) > reach * reach
             || entities.stream().anyMatch(entity -> !entity.isValid())) return false;
         if (drag != null) moveWhileDragging();
         refreshDebug();

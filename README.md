@@ -1,8 +1,10 @@
 # DisplayCustom GGUI
 
+[更改记录](CHANGELOG.md)
+
 ![DisplayCustom GGUI 实机截图，展示 Minecraft 内的空间模型选择窗体和调试按钮](docs/ggui-demo.png)
 
-将 `display-custom-ggui-0.0.1.jar` 放进 Paper 26.3（Java 25）的 `plugins/`。升级时移除旧版 GGUI JAR。首次启动会在 `plugins/DisplayCustomGGUI/panels/` 生成三个示例。升级已有窗体目录时，可以复制 [widgets.yml](src/main/resources/panels/widgets.yml) 或 [desktop.yml](src/main/resources/panels/desktop.yml)，再用 `/dc-ggui reload` 加载。
+将 `display-custom-ggui-0.0.2.jar` 放进 Paper 26.3（Java 25）的 `plugins/`。升级时替换旧的 GGUI JAR。首次启动会在 `plugins/DisplayCustomGGUI/panels/` 生成三个示例。升级已有窗体目录时，可以复制 [widgets.yml](src/main/resources/panels/widgets.yml) 或 [desktop.yml](src/main/resources/panels/desktop.yml)，再用 `/dc-ggui reload` 加载。
 
 全部 15 种控件、YAML 字段、Java API 和事件详见 [控件与 API 完整参考](REFERENCE.md)。
 
@@ -13,7 +15,8 @@
 - 管理员或控制台执行 `/dc-ggui reload`，重新读取 `config.yml` 和 `panels/`，包括外观、命令和物品绑定。出现配置错误时会报告原因并继续使用当前配置。重载成功后会关闭文件定义的活动窗体，API 注册的活动窗体继续使用，物品格内容继续保存在玩家数据中。
 - 窗体可定义自己的 `open-command` 和 `open-item`。示例窗体用 `/control-panel`。右键满足物品条件时打开窗体，原操作被拦截，物品保留。定义 `permission` 可同时限制这两个入口。
 - 其他插件可调用 `GguiService.open(player, panelId)`。
-- 对准标题栏左键抓起，转动视角拖动。拖动时窗体跟随准星并面向玩家。再左键放下，右键取消移动。点击右上角 × 或离窗体超过四格会关闭该窗体；死亡、离线和切换世界会关闭该玩家的全部窗体。
+- `GguiService.openAt(player, panelId, anchor)` 使用调用方指定的初始坐标和朝向打开窗体。玩家可在六格内操作，并用标题栏拖动窗体。
+- 对准标题栏左键抓起，转动视角拖动。拖动时窗体跟随准星并面向玩家。再左键放下，右键取消移动。点击右上角 × 或超出该窗体的操作范围会关闭该窗体。普通窗体的范围为四格，`openAt` 窗体的范围为六格。死亡、离线和切换世界会关闭该玩家的全部窗体。
 
 对着空中右键时，手中需要有物品，原版客户端才会发送交互。原版协议用同一种热栏槽位变更表示滚轮和数字键，准星在滑块或列表上时，两者都会调节控件。
 
@@ -95,7 +98,7 @@ controls:
 
 使用 JDK 25，在本插件的 `pom.xml` 所在目录执行 `mvn package`。成品在 `target/`。
 
-其他插件可以使用 `io.github.displaycustom:display-custom-ggui:0.0.1` 作为 `provided` 依赖，并在自己的 `plugin.yml` 声明 `depend: [DisplayCustomGGUI]`。本地开发可先在本插件目录运行 `mvn install`。API 在服务端主线程调用。自定义控件注册和动态添加示例见 [第三方控件指南](CUSTOM_CONTROLS.md)。
+其他插件可以使用 `io.github.displaycustom:display-custom-ggui:0.0.2` 作为 `provided` 依赖，并在自己的 `plugin.yml` 声明 `depend: [DisplayCustomGGUI]`。本地开发可先在本插件目录运行 `mvn install`。API 在服务端主线程调用。自定义控件注册和动态添加示例见 [第三方控件指南](CUSTOM_CONTROLS.md)。
 
 ```java
 import io.github.displaycustom.ggui.api.GguiService;

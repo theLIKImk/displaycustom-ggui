@@ -28,6 +28,9 @@ public interface GguiService {
     /** Opens the named panel in available space, replacing only a prior instance of the same ID. */
     boolean open(Player player, String panelId);
 
+    /** Opens a panel at the supplied initial world position and rotation. */
+    boolean openAt(Player player, String panelId, Location anchor);
+
     /** Closes the player's current panel. */
     boolean close(Player player);
 

@@ -1,5 +1,5 @@
 name: DisplayCustomGGUI
-version: '0.0.1'
+version: '0.0.2'
 main: io.github.displaycustom.ggui.GguiPlugin
 api-version: '26.3'
 softdepend: [PlaceholderAPI]

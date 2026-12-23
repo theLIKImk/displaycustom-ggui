@@ -28,6 +28,7 @@ import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
@@ -341,13 +342,29 @@ public final class GguiPlugin extends JavaPlugin implements Listener, GguiServic
         return form != null && allowed(player, form) && openForm(player, form);
     }
 
+    @Override
+    public boolean openAt(Player player, String panelId, Location anchor) {
+        requireMainThread();
+        Form form = forms.get(panelId);
+        return form != null && allowed(player, form) && openForm(player, form, java.util.Objects.requireNonNull(anchor));
+    }
+
     private boolean openForm(Player player, Form form) {
+        return openForm(player, form, null);
+    }
+
+    private boolean openForm(Player player, Form form, Location anchor) {
         if (!isEnabled() || !player.isOnline() || player.isDead() || player.getGameMode() == GameMode.SPECTATOR) return false;
         UUID id = player.getUniqueId();
         var open = panels.get(id);
         Panel existing = open == null ? null : open.get(form.id());
-        var obstacles = open == null ? List.<Panel>of() : open.values().stream().filter(other -> other != existing).toList();
-        Panel panel = Panel.open(this, player, form, obstacles);
+        Panel panel;
+        if (anchor == null) {
+            var obstacles = open == null ? List.<Panel>of() : open.values().stream().filter(other -> other != existing).toList();
+            panel = Panel.open(this, player, form, obstacles);
+        } else {
+            panel = Panel.openAt(this, player, form, anchor);
+        }
         if (panel == null) return false;
         if (forms.get(form.id()) != form || panel(id, form.id()) != existing) {
             panel.remove();

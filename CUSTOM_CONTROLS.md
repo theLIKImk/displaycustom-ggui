@@ -1,6 +1,6 @@
 # 第三方控件
 
-第三方插件可以注册新的控件类型，也可以向玩家已打开的窗体添加内置控件或自定义控件。依赖 `io.github.displaycustom:display-custom-ggui:0.0.1` 并在 `plugin.yml` 设置 `depend: [DisplayCustomGGUI]`。服务与回调都在 Paper 主线程运行。[API 总参考](REFERENCE.md)
+第三方插件可以注册新的控件类型，也可以向玩家已打开的窗体添加内置控件或自定义控件。依赖 `io.github.displaycustom:display-custom-ggui:0.0.2` 并在 `plugin.yml` 设置 `depend: [DisplayCustomGGUI]`。服务与回调都在 Paper 主线程运行。[API 总参考](REFERENCE.md)
 
 ## 注册控件类型
 
@@ -91,6 +91,8 @@ controls:
 ```
 
 `data` 支持字符串、数字和布尔值，控件回调以字符串读取。自定义控件也可使用普通的 `tooltip`、`visible`、`enabled` 和 `tab` 等布局字段。
+
+设置 `data.icon-position: center`（Java 中使用 `.data("icon-position", "center")`）会将图标居中，控件返回的文字显示在右下角。该布局适合在物品图标旁标注堆叠数量。
 
 ```java
 NamespacedKey counterType = new NamespacedKey("example", "counter");
