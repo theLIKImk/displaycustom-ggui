@@ -1,0 +1,63 @@
+title: 控件示例
+width: 1.8
+height: 1.52
+distance: 1.9
+open-command: control-panel
+
+# permission: example.panel
+# open-item:
+#   material: PAPER
+#   item-model: example:panel_opener
+
+controls:
+  welcome:
+    type: label
+    x: 0
+    y: 0.46
+    text: '玩家 %player_name%'
+  demo-button:
+    type: button
+    x: 0
+    y: 0.27
+    text: 执行指令
+    command: help
+  enabled:
+    type: checkbox
+    x: 0
+    y: 0.08
+    text: 启用选项
+    value: true
+  basic:
+    type: radio
+    x: -0.43
+    y: -0.11
+    width: 0.82
+    text: 基础
+    group: mode
+    value: true
+  advanced:
+    type: radio
+    x: 0.43
+    y: -0.11
+    width: 0.82
+    text: 进阶
+    group: mode
+  volume:
+    type: slider
+    x: 0
+    y: -0.30
+    text: '音量 {value}%'
+    value: 50
+    step: 5
+  completion:
+    type: progress
+    x: 0
+    y: -0.49
+    text: '进度 {value}%'
+    value: 70
+  profile:
+    type: list
+    x: 0
+    y: -0.66
+    text: '方案 {value}'
+    options: [方案一, 方案二, 方案三]

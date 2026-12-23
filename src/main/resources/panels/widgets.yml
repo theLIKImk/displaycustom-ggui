@@ -1,0 +1,49 @@
+title: 高级控件示例
+width: 1.82
+height: 1.25
+distance: 1.9
+
+controls:
+  pages:
+    type: tabs
+    x: 0
+    y: 0.32
+    options: [表单控件, 物品格]
+  title-input:
+    type: textbox
+    x: 0
+    y: 0.10
+    text: '名称  {value}'
+    value: 示例
+    max-length: 48
+    tab: {control: pages, index: 0}
+  category:
+    type: dropdown
+    x: 0
+    y: -0.10
+    text: '类别  {value}'
+    options: [全部, 工具, 食物, 建材, 装饰, 收藏]
+    tab: {control: pages, index: 0}
+  tips:
+    type: prompt
+    x: 0
+    y: -0.38
+    text: 查看操作提示
+    message: 点击文本框可编辑名称。下拉框可用滚轮浏览更多选项。在「物品格」标签中，左键用主手与格子交换物品。
+    tab: {control: pages, index: 0}
+  instructions:
+    type: label
+    x: 0
+    y: 0.12
+    text: 左键用主手存入、取出或交换物品
+    tab: {control: pages, index: 1}
+  player-items:
+    type: item-grid
+    x: 0
+    y: -0.22
+    width: 1.65
+    height: 0.48
+    rows: 2
+    columns: 5
+    slots: 8
+    tab: {control: pages, index: 1}

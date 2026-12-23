@@ -1,0 +1,14 @@
+name: DisplayCustomGGUI
+version: '0.0.1'
+main: io.github.displaycustom.ggui.GguiPlugin
+api-version: '26.3'
+softdepend: [PlaceholderAPI]
+commands:
+  dc-ggui:
+    description: 管理和重载空间窗体
+    usage: /dc-ggui <open <面板>|reload|debug <panelIDTag|panelInfo>>
+    permission: displaycustom.ggui.admin
+permissions:
+  displaycustom.ggui.admin:
+    description: 打开、重载和调试空间窗体
+    default: op

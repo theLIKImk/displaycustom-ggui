@@ -1,0 +1,11 @@
+# 窗体放在 panels/。这里可设置所有窗体共用的默认外观。
+
+# 留空时使用对应的原版混凝土。可填写资源包中的 item_model，例如 example:ggui/body。
+# 模型应以物品原点为中心，宽和高为一个方块，正面朝 +Z，轮廓应为矩形。
+skin:
+  body: ''
+  title: ''
+  control: ''
+  accent: ''
+  muted: ''
+  danger: ''

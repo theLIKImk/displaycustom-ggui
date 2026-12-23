@@ -1,0 +1,162 @@
+title: 常见窗体控件
+width: 2.04
+height: 1.42
+distance: 2.05
+
+controls:
+  pages:
+    type: tabs
+    x: 0
+    y: 0.42
+    width: 1.92
+    height: 0.145
+    options: [表单, 数值, 物品格]
+
+  # 三个页面共用的工具栏和状态栏。
+  server-help:
+    type: button
+    x: -0.48
+    y: 0.245
+    width: 0.92
+    height: 0.14
+    text: 服务器帮助
+    command: help
+    tooltip: 在聊天栏显示可用的服务器命令
+  usage:
+    type: prompt
+    x: 0.48
+    y: 0.245
+    width: 0.92
+    height: 0.14
+    text: 操作说明
+    message: |
+      点击标签切换页面。准星对准控件时，可以点击或滚动滚轮。
+      文本框会打开输入对话框。物品格用主手存入、取出或交换整叠物品。
+  status:
+    type: status-bar
+    x: 0
+    y: -0.62
+    width: 1.92
+    height: 0.12
+    text: '就绪 · 玩家 %player_name%'
+
+  # 表单页
+  display-name:
+    type: textbox
+    x: 0
+    y: 0.06
+    width: 1.88
+    height: 0.145
+    text: '名称  {value}'
+    value: 示例窗体
+    max-length: 48
+    tab: {control: pages, index: 0}
+  category:
+    type: dropdown
+    x: 0
+    y: -0.12
+    width: 1.88
+    height: 0.145
+    text: '类别  {value}'
+    options: [全部, 工具, 食物, 建材, 装饰, 收藏]
+    tab: {control: pages, index: 0}
+  profile:
+    type: list
+    x: 0
+    y: -0.30
+    width: 1.88
+    height: 0.145
+    text: '方案  {value}'
+    options: [默认, 精简, 完整]
+    tooltip: 点击两侧或滚动滚轮切换方案
+    tab: {control: pages, index: 0}
+  announcements:
+    type: checkbox
+    x: -0.61
+    y: -0.475
+    width: 0.63
+    height: 0.14
+    text: 接收提示
+    value: true
+    tab: {control: pages, index: 0}
+  basic:
+    type: radio
+    x: 0.025
+    y: -0.475
+    width: 0.55
+    height: 0.14
+    text: 基础
+    group: interface-mode
+    value: true
+    tab: {control: pages, index: 0}
+  advanced:
+    type: radio
+    x: 0.64
+    y: -0.475
+    width: 0.55
+    height: 0.14
+    text: 进阶
+    group: interface-mode
+    tab: {control: pages, index: 0}
+
+  # 数值页
+  amount-group:
+    type: group-box
+    x: 0
+    y: -0.18
+    width: 1.92
+    height: 0.66
+    text: 数值设置
+    tab: {control: pages, index: 1}
+  amount:
+    type: up-down
+    x: 0
+    y: 0.005
+    width: 1.72
+    height: 0.145
+    text: '数量  {value}'
+    min: -10
+    max: 50
+    step: 2
+    value: 10
+    tooltip: 点击两侧或滚轮调整，右键恢复初始值
+    tab: {control: pages, index: 1}
+  volume:
+    type: slider
+    x: 0
+    y: -0.18
+    width: 1.72
+    height: 0.15
+    text: '音量  {value}%'
+    value: 50
+    step: 5
+    tab: {control: pages, index: 1}
+  progress:
+    type: progress
+    x: 0
+    y: -0.375
+    width: 1.72
+    height: 0.15
+    text: '进度  {value}%'
+    value: 68
+    tab: {control: pages, index: 1}
+
+  # 物品格页。两行五列，最后两个位置留空。
+  item-instructions:
+    type: label
+    x: 0
+    y: 0.075
+    width: 1.88
+    height: 0.13
+    text: 左键用主手存入、取出或交换物品
+    tab: {control: pages, index: 2}
+  storage:
+    type: item-grid
+    x: 0
+    y: -0.225
+    width: 1.68
+    height: 0.46
+    rows: 2
+    columns: 5
+    slots: 8
+    tab: {control: pages, index: 2}
