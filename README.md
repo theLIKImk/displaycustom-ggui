@@ -1,5 +1,7 @@
 # DisplayCustom GGUI
 
+![DisplayCustom GGUI 实机截图，展示 Minecraft 内的空间模型选择窗体和调试按钮](docs/ggui-demo.png)
+
 将 `display-custom-ggui-0.0.1.jar` 放进 Paper 26.3（Java 25）的 `plugins/`。升级时移除旧版 GGUI JAR。首次启动会在 `plugins/DisplayCustomGGUI/panels/` 生成三个示例。升级已有窗体目录时，可以复制 [widgets.yml](src/main/resources/panels/widgets.yml) 或 [desktop.yml](src/main/resources/panels/desktop.yml)，再用 `/dc-ggui reload` 加载。
 
 全部 15 种控件、YAML 字段、Java API 和事件详见 [控件与 API 完整参考](REFERENCE.md)。
